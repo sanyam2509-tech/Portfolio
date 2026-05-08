@@ -1,0 +1,23 @@
+import { readFile } from 'node:fs/promises';
+
+const files = ['index.html', 'src/main.js', 'src/styles.css', 'server.mjs'];
+const missing = [];
+
+for (const file of files) {
+  const contents = await readFile(file, 'utf8').catch(() => '');
+  if (!contents.trim()) missing.push(file);
+}
+
+if (missing.length) {
+  console.error(`Missing or empty files: ${missing.join(', ')}`);
+  process.exit(1);
+}
+
+const index = await readFile('index.html', 'utf8');
+const main = await readFile('src/main.js', 'utf8');
+if (!index.includes('/node_modules/three/build/three.module.js') || !main.includes('OrbitControls')) {
+  console.error('Three.js scene imports are missing.');
+  process.exit(1);
+}
+
+console.log('Static portfolio check passed.');

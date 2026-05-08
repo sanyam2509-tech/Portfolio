@@ -1,0 +1,14 @@
+{
+  "name": "sanyam-3d-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "build": "node scripts/check.mjs",
+    "visual-check": "node scripts/visual-check.mjs"
+  },
+  "dependencies": {
+    "three": "^0.171.0"
+  }
+}
