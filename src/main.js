@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { OrbitControls } from '/node_modules/three/examples/jsm/controls/OrbitControls.js';
+import { OrbitControls } from './vendor/three/OrbitControls.js';
 
 const portfolio = {
   stack: ['React', 'Firebase', 'Node', 'Express', 'Gemini', 'Three.js'],

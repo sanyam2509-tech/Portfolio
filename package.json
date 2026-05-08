@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "node server.mjs",
     "build": "node scripts/check.mjs",
+    "build:pages": "node scripts/build-pages.mjs",
     "visual-check": "node scripts/visual-check.mjs"
   },
   "dependencies": {

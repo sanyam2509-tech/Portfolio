@@ -1,6 +1,14 @@
 import { readFile } from 'node:fs/promises';
 
-const files = ['index.html', 'src/main.js', 'src/styles.css', 'server.mjs'];
+const files = [
+  'index.html',
+  'src/main.js',
+  'src/styles.css',
+  'src/vendor/three/three.module.js',
+  'src/vendor/three/three.core.js',
+  'src/vendor/three/OrbitControls.js',
+  'server.mjs',
+];
 const missing = [];
 
 for (const file of files) {
@@ -15,7 +23,7 @@ if (missing.length) {
 
 const index = await readFile('index.html', 'utf8');
 const main = await readFile('src/main.js', 'utf8');
-if (!index.includes('/node_modules/three/build/three.module.js') || !main.includes('OrbitControls')) {
+if (!index.includes('./src/vendor/three/three.module.js') || !main.includes('./vendor/three/OrbitControls.js')) {
   console.error('Three.js scene imports are missing.');
   process.exit(1);
 }
