@@ -28,4 +28,9 @@ if (!index.includes('./src/vendor/three/three.module.js') || !main.includes('./v
   process.exit(1);
 }
 
+if (index.includes('href="/src') || index.includes('src="/src')) {
+  console.error('Use relative src asset paths so GitHub Pages works under /Portfolio/.');
+  process.exit(1);
+}
+
 console.log('Static portfolio check passed.');
