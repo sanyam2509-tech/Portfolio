@@ -8,6 +8,7 @@ const portfolio = {
       title: 'EventOS AI',
       type: 'AI Productivity',
       year: '2026',
+      featured: true,
       accent: '#a855f7',
       description:
         'An AI event planning OS that transforms raw event ideas into complete execution workspaces with timelines, checklists, and social kits.',
@@ -19,6 +20,7 @@ const portfolio = {
       title: 'College Media Photo Finder',
       type: 'Face AI & Vector Search',
       year: '2026',
+      featured: true,
       accent: '#00f2fe',
       description:
         'A college-wide photo discovery platform using facial recognition embeddings, Google Drive indexing, and Supabase pgvector for ₹0 operating cost.',
@@ -41,6 +43,7 @@ const portfolio = {
       title: 'FinSight Autonomy',
       type: 'Autonomous AI',
       year: '2026',
+      featured: true,
       accent: '#3b82f6',
       description:
         'Multi-agent autonomous AI investment analyst using LangGraph & Gemini to react to market events and ship decision-ready financial reports.',
@@ -75,6 +78,7 @@ const portfolio = {
       title: 'HealthVault AI',
       type: 'Health AI',
       year: '2025',
+      featured: true,
       accent: '#ff4fd8',
       description:
         'A health AI app for lab-report uploads, structured test extraction, abnormal-value explanations, and doctor-shareable summaries.',
@@ -321,44 +325,46 @@ skillPoints.forEach((point, index) => {
   skillRing.add(node);
 });
 
-const projectShards = portfolio.projects.map((project, index) => {
+const featuredProjects = portfolio.projects.filter((p) => p.featured);
+
+const projectShards = featuredProjects.map((project, index) => {
   const group = new THREE.Group();
-  const radius = 3.65;
-  const total = portfolio.projects.length;
-  const angle = (index / total) * Math.PI * 2 + Math.PI / 10;
-  const heightOffset = Math.sin(index * 1.3) * 0.35;
+  const radius = 3.4;
+  const total = featuredProjects.length;
+  const angle = (index / total) * Math.PI * 2 + Math.PI / 4;
+  const heightOffset = (index % 2 === 0 ? 1 : -1) * 0.25;
   group.position.set(Math.cos(angle) * radius, heightOffset, Math.sin(angle) * radius);
-  group.userData.index = index;
+  group.userData.projectTitle = project.title;
 
   const material = new THREE.MeshStandardMaterial({
     color: project.accent,
     emissive: project.accent,
-    emissiveIntensity: 0.65,
-    roughness: 0.2,
-    metalness: 0.8,
+    emissiveIntensity: 0.7,
+    roughness: 0.18,
+    metalness: 0.85,
   });
 
-  const shard = new THREE.Mesh(new THREE.IcosahedronGeometry(0.32, 1), material);
+  const shard = new THREE.Mesh(new THREE.IcosahedronGeometry(0.48, 1), material);
   shard.castShadow = true;
   shard.receiveShadow = true;
-  shard.userData.index = index;
+  shard.userData.projectTitle = project.title;
   group.add(shard);
 
   const wire = new THREE.Mesh(
-    new THREE.IcosahedronGeometry(0.38, 1),
-    new THREE.MeshBasicMaterial({ color: project.accent, wireframe: true, transparent: true, opacity: 0.28 })
+    new THREE.IcosahedronGeometry(0.56, 1),
+    new THREE.MeshBasicMaterial({ color: project.accent, wireframe: true, transparent: true, opacity: 0.32 })
   );
   group.add(wire);
 
-  const light = new THREE.PointLight(project.accent, 4, 3.5);
+  const light = new THREE.PointLight(project.accent, 5, 4);
   group.add(light);
 
-  const label = makeTextSprite(project.title, project.accent, 'rgba(2, 3, 5, 0.78)');
-  label.position.set(0, -0.62, 0);
-  label.scale.set(0.92, 0.22, 1);
+  const label = makeTextSprite(project.title, project.accent, 'rgba(2, 3, 5, 0.82)');
+  label.position.set(0, -0.85, 0);
+  label.scale.set(1.1, 0.25, 1);
   group.add(label);
 
-  group.userData = { index, shard, wire, material, light, label };
+  group.userData = { projectTitle: project.title, shard, wire, material, light, label };
   root.add(group);
   return group;
 });
@@ -458,7 +464,11 @@ function onPointerMove(event) {
   const targets = projectShards.map((group) => group.userData.shard);
   const hit = raycaster.intersectObjects(targets, false)[0];
   canvas.style.cursor = hit ? 'pointer' : 'grab';
-  if (hit) setActiveProject(hit.object.userData.index);
+  if (hit) {
+    const title = hit.object.userData.projectTitle;
+    const projectIndex = portfolio.projects.findIndex((p) => p.title === title);
+    if (projectIndex !== -1) setActiveProject(projectIndex);
+  }
 }
 
 function onPointerDown(event) {
@@ -494,8 +504,9 @@ function animate() {
   stars.rotation.y = elapsed * 0.018;
   floor.rotation.z = elapsed * 0.05;
 
+  const currentProject = portfolio.projects[activeIndex];
   projectShards.forEach((group, index) => {
-    const isActive = activeIndex === index;
+    const isActive = currentProject && currentProject.title === group.userData.projectTitle;
     const targetScale = isActive ? 1.35 : 1.0;
     group.rotation.y = elapsed * 0.35 + index;
     group.rotation.x = Math.sin(elapsed * 0.4 + index) * 0.18;
