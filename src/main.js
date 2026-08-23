@@ -2,8 +2,53 @@ import * as THREE from 'three';
 import { OrbitControls } from './vendor/three/OrbitControls.js';
 
 const portfolio = {
-  stack: ['React', 'Firebase', 'Node', 'Express', 'Gemini', 'Three.js'],
+  stack: ['React', 'Next.js', 'Node.js', 'Python', 'FastAPI', 'Firebase', 'Supabase', 'Gemini API', 'Three.js', 'Tailwind'],
   projects: [
+    {
+      title: 'EventOS AI',
+      type: 'AI Productivity',
+      year: '2026',
+      accent: '#a855f7',
+      description:
+        'An AI event planning OS that transforms raw event ideas into complete execution workspaces with timelines, checklists, and social kits.',
+      tags: ['Next.js 16', 'React 19', 'Gemini API', 'Tailwind'],
+      repo: 'https://github.com/sanyam2509-tech/Event-OS-AI',
+      live: 'https://forge-force-ten.vercel.app',
+    },
+    {
+      title: 'College Media Photo Finder',
+      type: 'Face AI & Vector Search',
+      year: '2026',
+      accent: '#00f2fe',
+      description:
+        'A college-wide photo discovery platform using facial recognition embeddings, Google Drive indexing, and Supabase pgvector for ₹0 operating cost.',
+      tags: ['Python', 'Face AI', 'Supabase', 'pgvector'],
+      repo: 'https://github.com/sanyam2509-tech/Face_Recongnition',
+      live: 'https://sanyam2509-tech.github.io/Face_Recongnition/',
+    },
+    {
+      title: 'PSP Analytics Dashboard',
+      type: 'FinTech',
+      year: '2026',
+      accent: '#6366f1',
+      description:
+        'A payment service provider dashboard for tracking real-time transaction processing, gateway health metrics, and merchant analytics.',
+      tags: ['React', 'JavaScript', 'Dashboard', 'FinTech'],
+      repo: 'https://github.com/sanyam2509-tech/psp-dashboard',
+      live: 'https://sanyam2509-tech.github.io/psp-dashboard/',
+    },
+    {
+      title: 'FinSight Autonomy',
+      type: 'Autonomous AI',
+      year: '2026',
+      accent: '#3b82f6',
+      description:
+        'Multi-agent autonomous AI investment analyst using LangGraph & Gemini to react to market events and ship decision-ready financial reports.',
+      tags: ['Python', 'FastAPI', 'LangGraph', 'Gemini'],
+      repo: 'https://github.com/sanyam2509-tech/finsight-autonomy',
+      live: 'https://github.com/sanyam2509-tech/finsight-autonomy',
+      liveLabel: 'Repo View',
+    },
     {
       title: 'Aurum AI',
       type: 'AI Finance',
@@ -14,6 +59,17 @@ const portfolio = {
       tags: ['Finance AI', 'Dashboard', 'Planning'],
       repo: 'https://github.com/sanyam2509-tech/Aurum-Ai.git',
       live: 'https://aurum-ai-lime.vercel.app',
+    },
+    {
+      title: 'Executive Coaching Platform',
+      type: 'Web App',
+      year: '2026',
+      accent: '#ec4899',
+      description:
+        'Premium web portal for executive coaching, featuring modern interactive landing sections, service offerings, and booking integration.',
+      tags: ['React', 'JavaScript', 'UI/UX', 'Vercel'],
+      repo: 'https://github.com/sanyam2509-tech/sarah-chen-coaching',
+      live: 'https://sarah-chen-coaching.vercel.app',
     },
     {
       title: 'HealthVault AI',
@@ -27,6 +83,28 @@ const portfolio = {
       live: 'https://healthvault-ai-65304.web.app/',
     },
     {
+      title: 'Personal Budget Tracker',
+      type: 'Web App',
+      year: '2025',
+      accent: '#10b981',
+      description:
+        'An intuitive personal finance manager for tracking daily expenses, category-wise budgets, and visual spending trends.',
+      tags: ['JavaScript', 'Financial Analytics', 'Vercel'],
+      repo: 'https://github.com/sanyam2509-tech/budget-tracker',
+      live: 'https://budget-tracker-zeta-eight.vercel.app',
+    },
+    {
+      title: 'E-Commerce Storefront',
+      type: 'Full-Stack',
+      year: '2026',
+      accent: '#f97316',
+      description:
+        'Interactive online shopping experience featuring product catalog browsing, cart management, and checkout flows.',
+      tags: ['JavaScript', 'HTML/CSS', 'GitHub Pages'],
+      repo: 'https://github.com/sanyam2509-tech/e-commerce',
+      live: 'https://sanyam2509-tech.github.io/e-commerce/',
+    },
+    {
       title: 'AA Response Cleaner',
       type: 'Data Infra',
       year: '2025',
@@ -36,8 +114,6 @@ const portfolio = {
       tags: ['Node', 'Express', 'Gemini'],
       repo: 'https://github.com/sanyam2509-tech/AA-Framework-',
       live: 'https://sanyam2509-tech.github.io/AA-Framework-/',
-      liveLabel: 'Demo down',
-      liveDisabled: true,
     },
   ],
 };

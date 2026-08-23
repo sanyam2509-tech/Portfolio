@@ -438,7 +438,8 @@ svg {
 
 .project-switcher {
   display: flex;
-  gap: 9px;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .project-link {
