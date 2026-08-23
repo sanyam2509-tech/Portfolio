@@ -27,13 +27,13 @@ const portfolio = {
       live: 'https://sanyam2509-tech.github.io/Face_Recongnition/',
     },
     {
-      title: 'PSP Analytics Dashboard',
-      type: 'FinTech',
+      title: 'PSP Mentorship Dashboard',
+      type: 'Academic Analytics',
       year: '2026',
       accent: '#6366f1',
       description:
-        'A payment service provider dashboard for tracking real-time transaction processing, gateway health metrics, and merchant analytics.',
-      tags: ['React', 'JavaScript', 'Dashboard', 'FinTech'],
+        'A peer mentorship & teaching assistant performance dashboard for tracking mentee progress, at-risk student banners, subject KPIs, and leaderboard metrics.',
+      tags: ['React', 'JavaScript', 'Analytics', 'Mentorship'],
       repo: 'https://github.com/sanyam2509-tech/psp-dashboard',
       live: 'https://sanyam2509-tech.github.io/psp-dashboard/',
     },
@@ -275,7 +275,7 @@ const coreMaterial = new THREE.MeshPhysicalMaterial({
   ior: 1.42,
 });
 
-const coreMesh = new THREE.Mesh(new THREE.DodecahedronGeometry(1.05, 0), coreMaterial);
+const coreMesh = new THREE.Mesh(new THREE.DodecahedronGeometry(0.85, 0), coreMaterial);
 coreMesh.castShadow = true;
 coreMesh.receiveShadow = true;
 core.add(coreMesh);
@@ -283,9 +283,9 @@ core.add(coreMesh);
 const ringMaterial = new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.32 });
 const accentRingMaterial = new THREE.MeshBasicMaterial({ color: portfolio.projects[0].accent, transparent: true, opacity: 0.78 });
 [
-  [1.18, 0.012, 0, 0, 0, accentRingMaterial],
-  [1.42, 0.01, Math.PI / 2, 0, 0, ringMaterial],
-  [1.66, 0.008, 0.72, 0.16, 0.18, ringMaterial],
+  [0.98, 0.01, 0, 0, 0, accentRingMaterial],
+  [1.18, 0.008, Math.PI / 2, 0, 0, ringMaterial],
+  [1.38, 0.006, 0.72, 0.16, 0.18, ringMaterial],
 ].forEach(([radius, tube, x, y, z, material]) => {
   const ring = new THREE.Mesh(new THREE.TorusGeometry(radius, tube, 12, 160), material);
   ring.rotation.set(x, y, z);
@@ -298,7 +298,7 @@ root.add(skillRing);
 
 const skillPoints = portfolio.stack.map((_, index) => {
   const angle = (index / portfolio.stack.length) * Math.PI * 2;
-  return new THREE.Vector3(Math.cos(angle) * 2.05, Math.sin(angle) * 2.05, 0);
+  return new THREE.Vector3(Math.cos(angle) * 1.75, Math.sin(angle) * 1.75, 0);
 });
 
 const lineGeometry = new THREE.BufferGeometry().setFromPoints([...skillPoints, skillPoints[0]]);
@@ -309,51 +309,53 @@ skillPoints.forEach((point, index) => {
   const node = new THREE.Group();
   node.position.copy(point);
   const dot = new THREE.Mesh(
-    new THREE.SphereGeometry(0.065, 18, 18),
+    new THREE.SphereGeometry(0.055, 18, 18),
     new THREE.MeshStandardMaterial({ color: '#ffffff', emissive: '#72f2ff', emissiveIntensity: 1.2 })
   );
   node.add(dot);
 
   const label = makeTextSprite(portfolio.stack[index], '#f8fbff', 'rgba(2, 3, 5, 0.48)');
-  label.position.set(0, 0.27, 0);
-  label.scale.set(0.74, 0.2, 1);
+  label.position.set(0, 0.22, 0);
+  label.scale.set(0.68, 0.18, 1);
   node.add(label);
   skillRing.add(node);
 });
 
 const projectShards = portfolio.projects.map((project, index) => {
   const group = new THREE.Group();
-  const radius = 3.15;
-  const angle = (index / portfolio.projects.length) * Math.PI * 2 + Math.PI / 7;
-  group.position.set(Math.cos(angle) * radius, Math.sin(index * 1.4) * 0.28, Math.sin(angle) * radius);
+  const radius = 3.65;
+  const total = portfolio.projects.length;
+  const angle = (index / total) * Math.PI * 2 + Math.PI / 10;
+  const heightOffset = Math.sin(index * 1.3) * 0.35;
+  group.position.set(Math.cos(angle) * radius, heightOffset, Math.sin(angle) * radius);
   group.userData.index = index;
 
   const material = new THREE.MeshStandardMaterial({
     color: project.accent,
     emissive: project.accent,
-    emissiveIntensity: 0.62,
-    roughness: 0.28,
-    metalness: 0.72,
+    emissiveIntensity: 0.65,
+    roughness: 0.2,
+    metalness: 0.8,
   });
 
-  const shard = new THREE.Mesh(new THREE.IcosahedronGeometry(0.72, 1), material);
+  const shard = new THREE.Mesh(new THREE.IcosahedronGeometry(0.32, 1), material);
   shard.castShadow = true;
   shard.receiveShadow = true;
   shard.userData.index = index;
   group.add(shard);
 
   const wire = new THREE.Mesh(
-    new THREE.IcosahedronGeometry(0.84, 1),
+    new THREE.IcosahedronGeometry(0.38, 1),
     new THREE.MeshBasicMaterial({ color: project.accent, wireframe: true, transparent: true, opacity: 0.28 })
   );
   group.add(wire);
 
-  const light = new THREE.PointLight(project.accent, 5, 4);
+  const light = new THREE.PointLight(project.accent, 4, 3.5);
   group.add(light);
 
-  const label = makeTextSprite(project.title, project.accent, 'rgba(2, 3, 5, 0.72)');
-  label.position.set(0, -1.08, 0);
-  label.scale.set(1.28, 0.28, 1);
+  const label = makeTextSprite(project.title, project.accent, 'rgba(2, 3, 5, 0.78)');
+  label.position.set(0, -0.62, 0);
+  label.scale.set(0.92, 0.22, 1);
   group.add(label);
 
   group.userData = { index, shard, wire, material, light, label };
@@ -362,11 +364,11 @@ const projectShards = portfolio.projects.map((project, index) => {
 });
 
 const floor = new THREE.Mesh(
-  new THREE.RingGeometry(2.2, 5.2, 120),
-  new THREE.MeshBasicMaterial({ color: '#0a2d35', transparent: true, opacity: 0.38, side: THREE.DoubleSide })
+  new THREE.RingGeometry(1.8, 4.8, 120),
+  new THREE.MeshBasicMaterial({ color: '#0a2d35', transparent: true, opacity: 0.35, side: THREE.DoubleSide })
 );
 floor.rotation.x = -Math.PI / 2;
-floor.position.y = -1.78;
+floor.position.y = -1.65;
 scene.add(floor);
 
 const raycaster = new THREE.Raycaster();
@@ -472,10 +474,10 @@ function resize() {
   renderer.setSize(width, height, false);
   camera.aspect = width / height;
   const wideLayout = width >= 960;
-  root.position.x = wideLayout ? 0.2 : 0;
+  root.position.x = wideLayout ? 0.3 : 0;
   root.position.y = wideLayout ? -0.02 : 0.08;
-  camera.position.set(wideLayout ? 0.25 : 0, 1.2, wideLayout ? 8.6 : 8.2);
-  controls.target.set(wideLayout ? 0.2 : 0, 0, 0);
+  camera.position.set(wideLayout ? 0.3 : 0, 1.25, wideLayout ? 9.2 : 8.6);
+  controls.target.set(wideLayout ? 0.3 : 0, 0, 0);
   camera.updateProjectionMatrix();
   controls.update();
 }
@@ -494,21 +496,21 @@ function animate() {
 
   projectShards.forEach((group, index) => {
     const isActive = activeIndex === index;
-    const targetScale = isActive ? 1.18 : 1;
+    const targetScale = isActive ? 1.35 : 1.0;
     group.rotation.y = elapsed * 0.35 + index;
     group.rotation.x = Math.sin(elapsed * 0.4 + index) * 0.18;
     group.scale.lerp(new THREE.Vector3(targetScale, targetScale, targetScale), 0.08);
     group.userData.material.emissiveIntensity = THREE.MathUtils.lerp(
       group.userData.material.emissiveIntensity,
-      isActive ? 1.35 : 0.62,
+      isActive ? 1.4 : 0.65,
       0.08
     );
     group.userData.wire.material.opacity = THREE.MathUtils.lerp(
       group.userData.wire.material.opacity,
-      isActive ? 0.55 : 0.28,
+      isActive ? 0.6 : 0.28,
       0.08
     );
-    group.userData.light.intensity = THREE.MathUtils.lerp(group.userData.light.intensity, isActive ? 12 : 5, 0.08);
+    group.userData.light.intensity = THREE.MathUtils.lerp(group.userData.light.intensity, isActive ? 8 : 3.5, 0.08);
   });
 
   controls.update();
