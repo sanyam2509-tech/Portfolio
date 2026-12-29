@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sanyam Singla — Resume</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #111318;
+        --muted: #4b5563;
+        --line: #d1d5db;
+        --accent: #0f766e;
+        --bg: #f3f4f6;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: 9.2pt;
+        line-height: 1.32;
+      }
+      .toolbar {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: #111318;
+        color: #ffffff;
+        padding: 10px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 13px;
+      }
+      .toolbar a {
+        color: #e5e7eb;
+        text-decoration: none;
+        font-weight: 500;
+      }
+      .toolbar a:hover {
+        color: #ffffff;
+      }
+      .toolbar button {
+        background: var(--accent);
+        color: #ffffff;
+        border: 0;
+        border-radius: 6px;
+        padding: 7px 14px;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .toolbar button:hover {
+        background: #115e59;
+      }
+      .page {
+        width: 210mm;
+        min-height: 297mm;
+        margin: 24px auto;
+        background: #ffffff;
+        padding: 10mm 13mm;
+        box-shadow: 0 12px 32px rgba(17, 19, 24, 0.1);
+      }
+      header {
+        border-bottom: 1.5px solid var(--ink);
+        padding-bottom: 6px;
+        margin-bottom: 9px;
+      }
+      h1 {
+        margin: 0;
+        font-size: 18.5pt;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+      }
+      .subline {
+        margin-top: 3px;
+        color: var(--muted);
+        font-size: 8.8pt;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 12px;
+      }
+      .subline a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      h2 {
+        margin: 9px 0 4px;
+        font-size: 9.1pt;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--accent);
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 2px;
+      }
+      .row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+      }
+      .row strong {
+        font-size: 9.3pt;
+      }
+      .date,
+      .meta {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 8.2pt;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      .entry {
+        margin-bottom: 5.5px;
+      }
+      .entry-sub {
+        font-size: 8.5pt;
+        color: var(--muted);
+        margin-top: 0.5px;
+      }
+      .entry-sub a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      ul {
+        margin: 2px 0 0;
+        padding-left: 15px;
+      }
+      li {
+        margin-bottom: 1.5px;
+        font-size: 8.55pt;
+      }
+      .skills p {
+        margin: 2px 0;
+        font-size: 8.6pt;
+      }
+      @media screen and (max-width: 840px) {
+        .page {
+          width: calc(100% - 20px);
+          min-height: auto;
+          margin: 12px auto;
+          padding: 18px 16px;
+        }
+        .row {
+          flex-direction: column;
+          gap: 1px;
+        }
+      }
+      @page {
+        size: A4;
+        margin: 8mm 10mm;
+      }
+      @media print {
+        body {
+          background: #ffffff;
+        }
+        .toolbar {
+          display: none;
+        }
+        .page {
+          width: auto;
+          min-height: auto;
+          margin: 0;
+          padding: 0;
+          box-shadow: none;
+        }
+        a {
+          color: var(--ink) !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="toolbar">
+      <a href="./">&larr; Back to Portfolio</a>
+      <span>Single-page A4 resume — click Save / Print as PDF</span>
+      <button type="button" onclick="window.print()">Save / Print as PDF</button>
+    </div>
+
+    <article class="page">
+      <header>
+        <h1>Sanyam Singla</h1>
+        <div class="subline">
+          <span>India</span>
+          <a href="mailto:sanyamsingla20@gmail.com">sanyamsingla20@gmail.com</a>
+          <a href="https://github.com/sanyam2509-tech" target="_blank" rel="noreferrer">github.com/sanyam2509-tech</a>
+          <a href="https://www.linkedin.com/in/sanyam-singla-391a84290/" target="_blank" rel="noreferrer">linkedin.com/in/sanyam-singla-391a84290</a>
+          <a href="https://billsetu-demo.vercel.app" target="_blank" rel="noreferrer">billsetu-demo.vercel.app</a>
+        </div>
+      </header>
+
+      <section>
+        <h2>Education</h2>
+        <div class="entry">
+          <div class="row">
+            <strong>Scaler School of Technology</strong>
+            <span class="date">2025 – 2029</span>
+          </div>
+          <div class="entry-sub">Undergraduate Program in Computer Science &amp; Engineering</div>
+        </div>
+        <div class="entry">
+          <div class="row">
+            <strong>BITS Pilani</strong>
+            <span class="date">2025 – 2029</span>
+          </div>
+          <div class="entry-sub">Bachelor of Science (B.Sc.) in Computer Science</div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Selected Projects</h2>
+
+        <div class="entry">
+          <div class="row">
+            <strong>BillSetu — Offline-First Multi-Floor Retail POS &amp; Owner Dashboard</strong>
+            <span class="date">2026</span>
+          </div>
+          <div class="entry-sub">
+            Electron, React 19, TypeScript, SQLite, Supabase Realtime, ESC/POS, TSPL, Vercel ·
+            <a href="https://billsetu-demo.vercel.app" target="_blank" rel="noreferrer">Interactive Demo</a>
+          </div>
+          <ul>
+            <li>Built and own a production desktop POS (v1.5.6) used for multi-floor retail billing, catalog management, barcode printing, returns, and credit (Udhaar) ledgers.</li>
+            <li>Engineered offline-first SQLite persistence with a retryable idempotent cloud outbox pushing live bills, approvals, and terminal heartbeats into Supabase Realtime.</li>
+            <li>Implemented zero-dialog raw ESC/POS receipt and 2-up TSPL barcode label generation, plus Code-39 payment slips to consolidate multi-floor bills at one Main Counter.</li>
+            <li>Shipped a Vercel Owner Dashboard with reason-stamped terminal unlock approvals, offline 6-digit TOTP fallback, price-override reviews, and human-in-the-loop WhatsApp Day-End drafts.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="row">
+            <strong>College Media Photo Finder</strong>
+            <span class="date">2026</span>
+          </div>
+          <div class="entry-sub">
+            Python, Facial Recognition Embeddings, Google Drive API, Supabase pgvector ·
+            <a href="https://sanyam2509-tech.github.io/Face_Recongnition/" target="_blank" rel="noreferrer">Live</a>
+          </div>
+          <ul>
+            <li>Built a campus-wide photo discovery tool indexing Google Drive galleries into Supabase pgvector embeddings for fast similarity search at &#8377;0 operating cost.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="row">
+            <strong>AA Response Cleaner — Account Aggregator Data Normalizer</strong>
+            <span class="date">2025</span>
+          </div>
+          <div class="entry-sub">
+            Node.js, Express, JSON Schema Normalization, Gemini ·
+            <a href="https://sanyam2509-tech.github.io/AA-Framework-/" target="_blank" rel="noreferrer">Live</a>
+          </div>
+          <ul>
+            <li>Developed a backend normalizer transforming inconsistent Indian Account Aggregator JSON payloads into clean, structured bank, card, demat, and holdings schemas.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="row">
+            <strong>FinSight Autonomy — Multi-Agent Investment Analyst</strong>
+            <span class="date">2026</span>
+          </div>
+          <div class="entry-sub">
+            Python, FastAPI, LangGraph, Gemini API ·
+            <a href="https://github.com/sanyam2509-tech/finsight-autonomy" target="_blank" rel="noreferrer">GitHub</a>
+          </div>
+          <ul>
+            <li>Architected a multi-agent workflow using LangGraph and Gemini to analyze market events and produce structured, decision-ready research briefs.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="row">
+            <strong>EventOS AI &amp; HealthVault AI</strong>
+            <span class="date">2025 – 2026</span>
+          </div>
+          <div class="entry-sub">
+            Next.js 16, React 19, Firebase, Gemini API ·
+            <a href="https://forge-force-ten.vercel.app" target="_blank" rel="noreferrer">EventOS</a> ·
+            <a href="https://healthvault-ai-65304.web.app/" target="_blank" rel="noreferrer">HealthVault</a>
+          </div>
+          <ul>
+            <li>Shipped EventOS AI to convert raw event briefs into execution timelines and checklists, and HealthVault AI to parse lab reports into structured, doctor-shareable summaries.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2>Experience, Leadership &amp; Awards</h2>
+        <div class="entry">
+          <div class="row">
+            <strong>Vice President — Aspirants Relations Club (ARC)</strong>
+            <span class="date">Scaler School of Technology</span>
+          </div>
+          <ul>
+            <li>Co-led student outreach, Q&amp;A sessions, and onboarding coordination for incoming cohorts and prospective students.</li>
+          </ul>
+        </div>
+        <div class="entry">
+          <div class="row">
+            <strong>Teaching Assistant (TA) &amp; PSP Mentorship Dashboard</strong>
+            <span class="date">2026</span>
+          </div>
+          <ul>
+            <li>Mentored peers through programming fundamentals and debugging; built a React analytics dashboard to track mentee progress, KPIs, and at-risk learners.</li>
+          </ul>
+        </div>
+        <div class="entry">
+          <div class="row">
+            <strong>1st Place — Robo Race Winner, Ascent'26</strong>
+            <span class="date">2026</span>
+          </div>
+          <ul>
+            <li>Won first place competing in Robo Race through rapid hardware tuning, control calibration, and track execution.</li>
+          </ul>
+        </div>
+        <div class="entry">
+          <div class="row">
+            <strong>Campus Roles — Academics Club &amp; Media &amp; Orator Club</strong>
+            <span class="date">2025 – Present</span>
+          </div>
+          <ul>
+            <li>Former Social Media Manager for the Academics Club; active member of the Media &amp; Orator Club focused on clear technical communication and speaking.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="skills">
+        <h2>Technical Skills</h2>
+        <p><strong>Languages &amp; Frontend:</strong> TypeScript, JavaScript, Python, React 19, Next.js 16, Tailwind CSS, HTML/CSS</p>
+        <p><strong>Backend &amp; Data:</strong> Node.js, Express, FastAPI, SQLite (better-sqlite3), PostgreSQL, Supabase Realtime, pgvector, Firebase</p>
+        <p><strong>Desktop, Hardware &amp; AI:</strong> Electron, offline-first sync, ESC/POS, TSPL, Code-39/128 barcodes, Gemini API, LangGraph, Vitest, Vercel</p>
+      </section>
+    </article>
+  </body>
+</html>

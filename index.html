@@ -3,168 +3,383 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="clave-site-verification" content="cf9sxerz5p3tz74q44d4">
+    <meta name="clave-site-verification" content="cf9sxerz5p3tz74q44d4" />
     <meta
       name="description"
-      content="Sanyam's interactive 3D portfolio: AI finance, health AI, and data infrastructure projects."
+      content="Sanyam Singla — 2nd-year CS student at Scaler School of Technology & BITS Pilani. Creator of BillSetu (offline-first multi-floor POS), AI workflows, and fintech data infrastructure."
     />
-    <title>Sanyam | 3D Portfolio</title>
+    <title>Sanyam Singla — Software &amp; AI Engineer</title>
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2332f6d1'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-size='32' font-family='Arial' font-weight='800' fill='%2304100f'%3ES%3C/text%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='32' font-family='system-ui,sans-serif' font-weight='700' fill='%23ffffff'%3ES%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
     />
     <link rel="stylesheet" href="./src/styles.css" />
-    <script type="importmap">
-      {
-        "imports": {
-          "three": "./src/vendor/three/three.module.js"
-        }
-      }
-    </script>
   </head>
   <body>
-    <div class="app-shell" id="top">
-      <header class="site-header">
-        <a class="brand" href="#top" aria-label="Go to top">
-          <span class="brand-mark">S</span>
-          <span>Sanyam</span>
+    <header class="site-header" id="top">
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="Sanyam Singla home">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <span class="brand-name">Sanyam Singla</span>
         </a>
 
-        <nav class="nav" id="site-nav" aria-label="Main navigation">
-          <a class="active" href="#mission">Mission</a>
-          <a href="#projects">Projects</a>
-          <a href="#skills">Skills</a>
-          <a href="#contact">Contact</a>
-          <a href="https://www.linkedin.com/in/sanyam-391a84290/" target="_blank" rel="noreferrer">LinkedIn</a>
+        <nav class="nav" id="site-nav" aria-label="Primary navigation">
+          <a href="#work">Work</a>
+          <a href="#leadership">Leadership</a>
+          <a href="#about">About</a>
+          <a href="./resume.html">Resume</a>
         </nav>
 
-        <button class="icon-button menu-button" id="menu-button" type="button" aria-label="Open navigation">
-          <svg aria-hidden="true" viewBox="0 0 24 24">
-            <path d="M4 7h16M4 12h16M4 17h16" />
-          </svg>
-        </button>
-      </header>
-
-      <div class="scene-wrap" aria-label="Interactive 3D project orbit">
-        <canvas id="portfolio-scene" class="scene-canvas"></canvas>
-        <div class="scene-fallback" id="scene-fallback">
-          <svg aria-hidden="true" viewBox="0 0 24 24">
-            <path d="M8 9 4 12l4 3M16 9l4 3-4 3M14 5l-4 14" />
-          </svg>
-          <span>Loading scene</span>
+        <div class="header-actions">
+          <a class="btn btn-primary btn-sm" href="#contact">Email Me</a>
+          <button
+            class="menu-toggle"
+            id="menu-toggle"
+            type="button"
+            aria-label="Toggle navigation"
+            aria-expanded="false"
+            aria-controls="site-nav"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
         </div>
       </div>
+    </header>
 
-      <main class="content-rail">
-        <section class="hero-copy" id="mission">
-          <div class="hero-badges">
-            <span class="capsule capsule-pink">
-              <svg aria-hidden="true" viewBox="0 0 24 24">
-                <path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z" />
-              </svg>
-              3D portfolio
-            </span>
-            <span class="capsule">
-              <svg aria-hidden="true" viewBox="0 0 24 24">
-                <path d="M8 3h8v4H8zM5 10h14v11H5zM9 14h.01M12 14h.01M15 14h.01M9 17h.01M12 17h.01M15 17h.01" />
-              </svg>
-              India
-            </span>
+    <main>
+      <!-- Hero -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-main reveal">
+            <h1>
+              I build full-stack &amp; AI software people actually run in production.
+            </h1>
+            <p class="hero-lead">
+              2nd-year CS student at Scaler School of Technology &amp; BITS Pilani (Class of 2029).
+              I ship offline-first desktop systems, multi-agent AI tools, and fintech data infrastructure — currently open to 2027 paid internships.
+            </p>
+
+            <div class="hero-ctas">
+              <a
+                class="btn btn-primary"
+                href="https://billsetu-demo.vercel.app"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Try BillSetu Live Demo
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </a>
+              <a class="btn btn-secondary" href="./resume.html">
+                Resume (PDF)
+              </a>
+              <a
+                class="btn btn-ghost"
+                href="https://github.com/sanyam2509-tech"
+                target="_blank"
+                rel="noreferrer"
+              >
+                GitHub
+              </a>
+              <a
+                class="btn btn-ghost"
+                href="https://www.linkedin.com/in/sanyam-singla-391a84290/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                LinkedIn
+              </a>
+            </div>
           </div>
 
-          <h1>Sanyam</h1>
-          <p class="role-line">AI + Full-Stack Developer</p>
-          <p class="intro-copy">
-            I build AI-powered web products across finance, health, computer vision, and automation workflows. The work is
-            practical, shipped, and built with modern full-stack architectures.
-          </p>
+          <aside class="hero-facts reveal" style="animation-delay: 80ms" aria-label="Quick profile facts">
+            <dl class="fact-list">
+              <div class="fact-row">
+                <dt>Flagship</dt>
+                <dd>BillSetu v1.5.6 · Retail POS</dd>
+              </div>
+              <div class="fact-row">
+                <dt>Education</dt>
+                <dd>Scaler School of Tech · BITS Pilani ('29)</dd>
+              </div>
+              <div class="fact-row">
+                <dt>Teaching</dt>
+                <dd>Teaching Assistant (TA)</dd>
+              </div>
+              <div class="fact-row">
+                <dt>Leadership</dt>
+                <dd>Vice President, ARC Club</dd>
+              </div>
+              <div class="fact-row">
+                <dt>Win</dt>
+                <dd>Robo Race Winner, Ascent'26</dd>
+              </div>
+              <div class="fact-row">
+                <dt>Contact</dt>
+                <dd>
+                  <button type="button" class="inline-copy" data-copy="sanyamsingla20@gmail.com">
+                    sanyamsingla20@gmail.com
+                  </button>
+                </dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </section>
 
-          <div class="hero-actions">
-            <a class="primary-action" href="mailto:sanyamsingla425@gmail.com">
-              <svg aria-hidden="true" viewBox="0 0 24 24">
-                <path d="M4 6h16v12H4zM4 7l8 6 8-6" />
-              </svg>
-              Contact
+      <!-- Flagship Case Study -->
+      <section class="section section-surface" id="work">
+        <div class="container">
+          <div class="section-head">
+            <h2>Selected Work</h2>
+            <p>
+              Production software, AI tools, and data pipelines — ordered by engineering depth rather than count.
+            </p>
+          </div>
+
+          <article class="flagship">
+            <a
+              class="flagship-media"
+              href="https://billsetu-demo.vercel.app"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Open BillSetu interactive case study and demo"
+            >
+              <img
+                src="./assets/billsetu-poster.jpg"
+                alt="BillSetu offline-first multi-floor POS and Owner Dashboard preview"
+                loading="eager"
+              />
             </a>
-            <a class="ghost-action" href="https://github.com/sanyam2509-tech" target="_blank" rel="noreferrer">
-              <svg aria-hidden="true" viewBox="0 0 24 24">
-                <path d="M9 19c-4 1.2-4-2-5-2.5M15 22v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6A4.7 4.7 0 0 0 18.7 7c.1-.4.5-1.7-.1-3.5 0 0-1.1-.3-3.6 1.3A12.4 12.4 0 0 0 8.5 5C6 3.2 4.9 3.5 4.9 3.5 4.3 5.3 4.8 6.6 4.8 7A4.7 4.7 0 0 0 3.5 10.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V22" />
-              </svg>
-              GitHub
-              <svg aria-hidden="true" viewBox="0 0 24 24">
-                <path d="M7 17 17 7M8 7h9v9" />
-              </svg>
-            </a>
-            <a class="ghost-action" href="https://www.linkedin.com/in/sanyam-391a84290/" target="_blank" rel="noreferrer">
-              <svg aria-hidden="true" viewBox="0 0 24 24">
-                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6ZM2 9h4v12H2zM4 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z" />
-              </svg>
-              LinkedIn
-              <svg aria-hidden="true" viewBox="0 0 24 24">
-                <path d="M7 17 17 7M8 7h9v9" />
-              </svg>
-            </a>
-          </div>
-        </section>
 
-        <section class="stat-bar" aria-label="Portfolio highlights">
-          <div><strong id="stat-project-count">10</strong><span>featured builds</span></div>
-          <div><strong>AI</strong><span>finance, health & vision</span></div>
-          <div><strong>Live</strong><span>deployed product demos</span></div>
-        </section>
+            <div class="flagship-body">
+              <div class="meta-line">
+                <span class="mono">2026</span>
+                <span aria-hidden="true">·</span>
+                <span>Sole Builder</span>
+                <span aria-hidden="true">·</span>
+                <span>Private Production Repo</span>
+              </div>
+              <h3>BillSetu — Offline-First Multi-Floor POS</h3>
+              <p>
+                Desktop billing system and cloud Owner Dashboard built for multi-floor retail stores. Commits invoices locally to SQLite so billing never stops when Wi-Fi drops, prints raw ESC/POS receipts and TSPL barcode labels without slow browser dialogs, and merges floor slips at one Main Counter via Code-39 barcodes.
+              </p>
 
-        <aside class="project-panel" id="projects" aria-live="polite">
-          <div class="panel-kicker">
-            <svg aria-hidden="true" viewBox="0 0 24 24">
-              <path d="m12 3 8 4.5-8 4.5-8-4.5L12 3ZM4 12l8 4.5 8-4.5M4 16.5l8 4.5 8-4.5" />
-            </svg>
-            Selected Build
-          </div>
-          <h2 id="project-title">Aurum AI</h2>
-          <p id="project-description">
-            An AI finance assistant for budgets, goals, credit, investments, and chat-based money guidance.
-          </p>
-          <div class="project-meta">
-            <span id="project-type">AI Finance</span>
-            <span id="project-year">2026</span>
-          </div>
-          <div class="tag-row" id="tag-row"></div>
-          <div class="project-actions">
-            <a class="project-link" id="project-repo" href="https://github.com/sanyam2509-tech/Aurum-Ai.git" target="_blank" rel="noreferrer">
-              <svg aria-hidden="true" viewBox="0 0 24 24">
-                <path d="M9 19c-4 1.2-4-2-5-2.5M15 22v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6A4.7 4.7 0 0 0 18.7 7c.1-.4.5-1.7-.1-3.5 0 0-1.1-.3-3.6 1.3A12.4 12.4 0 0 0 8.5 5C6 3.2 4.9 3.5 4.9 3.5 4.3 5.3 4.8 6.6 4.8 7A4.7 4.7 0 0 0 3.5 10.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V22" />
-              </svg>
-              <span id="project-repo-label">Repo</span>
-            </a>
-            <a class="project-link project-link-live" id="project-live" href="https://aurum-ai-lime.vercel.app" target="_blank" rel="noreferrer">
-              <svg aria-hidden="true" viewBox="0 0 24 24">
-                <path d="M12 5v14M5 12h14M7 17 17 7M8 7h9v9" />
-              </svg>
-              <span id="project-live-label">Live</span>
-            </a>
-          </div>
-          <div class="project-switcher" id="project-switcher" aria-label="Select project"></div>
-        </aside>
+              <ul class="detail-points">
+                <li>Local SQLite + retryable idempotent outbox synced into Supabase&nbsp;Realtime</li>
+                <li>Reason-stamped owner approvals with offline 6-digit TOTP fallback</li>
+                <li>Vercel Owner Dashboard for live pulse, price-edit reviews &amp; laptop health</li>
+              </ul>
 
-        <section class="skill-panel" id="skills">
-          <div class="panel-kicker">
-            <svg aria-hidden="true" viewBox="0 0 24 24">
-              <path d="m8 9-4 3 4 3M16 9l4 3-4 3M14 5l-4 14" />
-            </svg>
-            Stack
-          </div>
-          <div class="skill-grid" id="skill-grid"></div>
-        </section>
+              <div class="tag-list">
+                <span>Electron</span>
+                <span>React 19</span>
+                <span>TypeScript</span>
+                <span>SQLite</span>
+                <span>Supabase</span>
+                <span>ESC/POS &amp; TSPL</span>
+              </div>
 
-        <section class="contact-strip" id="contact">
-          <svg aria-hidden="true" viewBox="0 0 24 24">
-            <path d="M4.5 16.5 3 21l4.5-1.5L19 8l-3-3L4.5 16.5ZM13 6l3 3M9 21h12" />
-          </svg>
-          <span>Want to talk AI products, hackathon builds, or why one broken demo link is still haunting us?</span>
-          <a href="mailto:sanyamsingla425@gmail.com">Email</a>
-        </section>
-      </main>
-    </div>
+              <div class="card-links">
+                <a
+                  class="btn btn-primary btn-sm"
+                  href="https://billsetu-demo.vercel.app"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Interactive Case Study
+                </a>
+                <a
+                  class="btn btn-secondary btn-sm"
+                  href="https://billsetu-demo.vercel.app/#/pos"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Floor POS Demo
+                </a>
+                <a
+                  class="btn btn-ghost btn-sm"
+                  href="https://billsetu-demo.vercel.app/#/owner"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Owner View
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Engineering Projects Grid (visible, zero hidden dots) -->
+          <div class="project-grid" id="project-grid"></div>
+
+          <!-- Compact Other Builds List -->
+          <div class="other-builds">
+            <h3>More Shipped Work</h3>
+            <ul class="other-list" id="other-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Leadership, Teaching & Wins -->
+      <section class="section" id="leadership">
+        <div class="container">
+          <div class="section-head">
+            <h2>Leadership, Teaching &amp; Wins</h2>
+            <p>
+              Building outside the IDE — mentoring students, running campus operations, and competing in hardware.
+            </p>
+          </div>
+
+          <div class="entry-list">
+            <article class="entry-row">
+              <div class="entry-meta">
+                <h3>Vice President — Aspirants Relations Club (ARC)</h3>
+                <span class="mono">Scaler School of Technology</span>
+              </div>
+              <p>
+                Co-led outreach, prospective-student interactions, and club execution — translating technical program details into clear guidance for incoming cohorts.
+              </p>
+            </article>
+
+            <article class="entry-row">
+              <div class="entry-meta">
+                <h3>Teaching Assistant (TA)</h3>
+                <span class="mono">Peer Mentorship &amp; Labs</span>
+              </div>
+              <p>
+                Guided students through debugging, fundamentals, and coursework reviews. Built the PSP Mentorship Dashboard to track mentee progress, subject KPIs, and at-risk learner signals.
+              </p>
+            </article>
+
+            <article class="entry-row">
+              <div class="entry-meta">
+                <h3>Winner — Robo Race, Ascent'26</h3>
+                <span class="mono">1st Place · Robotics</span>
+              </div>
+              <p>
+                Won 1st place in the Ascent'26 Robo Race competition, combining hands-on hardware tuning, control responsiveness, and rapid iteration under race constraints.
+              </p>
+            </article>
+
+            <article class="entry-row">
+              <div class="entry-meta">
+                <h3>Campus Media, Speaking &amp; Strategy</h3>
+                <span class="mono">Academics Club · Media &amp; Orator Club</span>
+              </div>
+              <p>
+                Former Social Media Manager for the Academics Club and active member of the Media &amp; Orator Club — sharpening technical storytelling, public speaking, and distribution.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Education & Skills -->
+      <section class="section section-surface" id="about">
+        <div class="container two-col">
+          <div>
+            <h2>Education</h2>
+            <div class="edu-list">
+              <div class="edu-item">
+                <div class="edu-top">
+                  <h3>Scaler School of Technology</h3>
+                  <span class="mono">2025 – 2029</span>
+                </div>
+                <p>Undergraduate Program in Computer Science &amp; Engineering</p>
+              </div>
+              <div class="edu-item">
+                <div class="edu-top">
+                  <h3>BITS Pilani</h3>
+                  <span class="mono">2025 – 2029</span>
+                </div>
+                <p>B.Sc. in Computer Science (Dual-track degree)</p>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h2>Technical Stack</h2>
+            <div class="stack-groups">
+              <div class="stack-row">
+                <span class="stack-label">Languages &amp; UI</span>
+                <p>TypeScript, JavaScript, Python, React 19, Next.js 16, Tailwind CSS</p>
+              </div>
+              <div class="stack-row">
+                <span class="stack-label">Backend &amp; Data</span>
+                <p>Node.js, Express, FastAPI, SQLite, PostgreSQL, Supabase, pgvector, Firebase</p>
+              </div>
+              <div class="stack-row">
+                <span class="stack-label">Desktop &amp; Hardware</span>
+                <p>Electron, offline-first sync outboxes, ESC/POS, TSPL, Code-39 / Code-128 barcodes</p>
+              </div>
+              <div class="stack-row">
+                <span class="stack-label">Applied AI</span>
+                <p>Gemini API, LangGraph multi-agent workflows, face recognition embeddings</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section class="contact-band" id="contact">
+        <div class="container contact-grid">
+          <div>
+            <h2>Looking for a 2027 engineering intern who ships?</h2>
+            <p>
+              I learn fast, take ownership end-to-end, and love messy real-world engineering problems. Reach out for paid internships, contract builds, or a walkthrough of BillSetu.
+            </p>
+          </div>
+          <div class="contact-actions">
+            <button
+              type="button"
+              class="btn btn-primary"
+              id="copy-email-btn"
+              data-copy="sanyamsingla20@gmail.com"
+            >
+              Copy sanyamsingla20@gmail.com
+            </button>
+            <div class="contact-sub">
+              <a class="btn btn-dark-ghost" href="./resume.html">Open Resume (PDF)</a>
+              <a
+                class="btn btn-dark-ghost"
+                href="https://www.linkedin.com/in/sanyam-singla-391a84290/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                LinkedIn
+              </a>
+              <a
+                class="btn btn-dark-ghost"
+                href="https://github.com/sanyam2509-tech"
+                target="_blank"
+                rel="noreferrer"
+              >
+                GitHub
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>Sanyam Singla · India</span>
+        <span>Built clean for fast reading — BillSetu source &amp; releases remain private.</span>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
     <script type="module" src="./src/main.js"></script>
   </body>

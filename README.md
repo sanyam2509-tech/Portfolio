@@ -1,66 +1,19 @@
-# Sanyam 3D Portfolio
+# Sanyam Singla — Engineering Portfolio & Resume
 
-An interactive 3D portfolio for Sanyam, built with vanilla HTML/CSS/JavaScript and Three.js. It showcases AI and full-stack projects across finance, health, and data infrastructure with a responsive cinematic layout.
+Clean, fast, founder-grade portfolio built with plain HTML, CSS, and vanilla JS — zero heavy bundler required.
 
-## Featured Projects
+- **Main site:** `index.html` (leads with BillSetu flagship case study, curated engineering builds, leadership & wins, education, stack, and contact)
+- **Printable 1-page resume:** `resume.html` (open in browser → click **Save / Print as PDF**)
 
-### Aurum AI
-An AI finance assistant for budgets, goals, credit, investments, and chat-based money guidance.
-
-- Live: https://aurum-ai-lime.vercel.app
-- Repo: https://github.com/sanyam2509-tech/Aurum-Ai.git
-
-### HealthVault AI
-A health AI app for lab-report uploads, structured test extraction, abnormal-value explanations, and doctor-shareable summaries.
-
-- Live: https://healthvault-ai-65304.web.app/
-- Repo: https://github.com/sanyam2509-tech/HealthAi.git
-
-### AA Response Cleaner
-A Node.js and Express normalizer that turns messy Account Aggregator JSON into clean bank, card, demat, and holdings schemas.
-
-- Repo: https://github.com/sanyam2509-tech/AA-Framework-
-- Demo status: currently unavailable
-
-## Tech Stack
-
-- HTML
-- CSS
-- JavaScript
-- Three.js
-- Node.js static server
-
-## Run Locally
+## Local Commands
 
 ```bash
-npm install
-npm run dev
+npm run dev          # Local preview server
+npm run build        # Validate required files and relative asset paths
+npm run build:pages  # Copy static bundle into dist/ for GitHub Pages
 ```
 
-Open:
+## Deployments
 
-```text
-http://127.0.0.1:5173
-```
-
-## Checks
-
-Run the static project check:
-
-```bash
-npm run build
-```
-
-Run the visual WebGL/layout check:
-
-```bash
-npm run visual-check
-```
-
-The visual check launches headless Chrome, verifies the 3D canvas renders, captures desktop/mobile previews, and checks for horizontal overflow.
-
-## Contact
-
-- GitHub: https://github.com/sanyam2509-tech
-- LinkedIn: https://www.linkedin.com/in/sanyam-391a84290/
-- Email: sanyamsingla425@gmail.com
+- **GitHub Pages:** auto-deploys from `main` via `.github/workflows/pages.yml`
+- **Vercel:** static root deployment (no build step required)
