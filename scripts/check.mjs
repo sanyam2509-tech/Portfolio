@@ -6,6 +6,7 @@ const files = [
   'src/main.js',
   'src/styles.css',
   'assets/billsetu-poster.jpg',
+  'assets/resume-qr.svg',
   'server.mjs',
 ];
 const missing = [];

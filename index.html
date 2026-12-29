@@ -6,9 +6,9 @@
     <meta name="clave-site-verification" content="cf9sxerz5p3tz74q44d4" />
     <meta
       name="description"
-      content="Sanyam Singla — Interactive Engineering Workbench. Creator of BillSetu (offline-first multi-floor POS), AI workflows, and fintech data infrastructure. Scaler + BITS Pilani '29."
+      content="Sanyam Singla — Interactive Engineering Workbench (sanyam.sys v3.0). Creator of BillSetu (offline-first 5-floor POS), AI workflows, and fintech data infrastructure."
     />
-    <title>Sanyam Singla — Systems &amp; AI Engineer</title>
+    <title>Sanyam Singla — sanyam.sys</title>
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080a0c' stroke='%232dd4bf' stroke-width='4'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='30' font-family='monospace' font-weight='700' fill='%232dd4bf'%3ES%3C/text%3E%3C/svg%3E"
@@ -22,15 +22,19 @@
     <link rel="stylesheet" href="./src/styles.css" />
   </head>
   <body>
-    <!-- Live 60fps pointer-reactive drafting grid -->
     <canvas id="bg-grid" class="bg-grid" aria-hidden="true"></canvas>
+
+    <!-- Scroll-linked hairline telemetry rail -->
+    <div class="progress-rail" aria-hidden="true">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
 
     <header class="topbar" id="top">
       <div class="shell topbar-inner">
         <a class="brand" href="#top" aria-label="Sanyam Singla workbench home">
           <span class="status-led" aria-hidden="true"></span>
           <span class="brand-id">sanyam.sys</span>
-          <span class="brand-ver">v2.0</span>
+          <span class="brand-ver">v3.0</span>
         </a>
 
         <nav class="topnav" id="topnav" aria-label="Workbench navigation">
@@ -41,6 +45,12 @@
         </nav>
 
         <div class="topbar-actions">
+          <!-- One-click Executive TL;DR vs Full Workbench switch -->
+          <div class="view-switch" role="group" aria-label="Portfolio view mode">
+            <button type="button" class="vs-btn active" id="view-workbench" aria-pressed="true">Full</button>
+            <button type="button" class="vs-btn" id="view-tldr" aria-pressed="false">TL;DR</button>
+          </div>
+
           <button
             type="button"
             class="cmd-trigger"
@@ -84,23 +94,67 @@
           </button>
         </div>
       </div>
+
+      <!-- Subtle live telemetry bar -->
+      <div class="telemetry-bar" aria-hidden="true">
+        <div class="shell telemetry-inner">
+          <span id="tel-section">VIEW // WORKBENCH</span>
+          <span class="tel-sep">·</span>
+          <span>BILLSETU: 5 FLOORS LIVE</span>
+          <span class="tel-sep">·</span>
+          <span>TA: 38 MENTORED</span>
+          <span class="tel-sep">·</span>
+          <span>ARC: 300–350</span>
+          <span class="tel-clock" id="tel-clock">IST --:--</span>
+        </div>
+      </div>
     </header>
 
-    <main>
+    <!-- 10-Second Executive TL;DR View -->
+    <section class="tldr-view" id="tldr-view" hidden aria-label="10-second founder brief">
+      <div class="shell tldr-card">
+        <div class="tldr-top">
+          <div>
+            <h2>Sanyam Singla — 10-Second Founder Brief</h2>
+            <p class="tldr-sub">2nd-year CS @ Scaler School of Technology &amp; BITS Pilani (2029) · Open for 2027 paid internships</p>
+          </div>
+          <button type="button" class="btn btn-wire" id="exit-tldr">Back to Workbench</button>
+        </div>
+
+        <div class="tldr-stats">
+          <div><strong>5 floors</strong><span>BillSetu v1.5.6 live retail POS</span></div>
+          <div><strong>38</strong><span>students mentored as TA</span></div>
+          <div><strong>300–350</strong><span>aspirants guided as ARC VP</span></div>
+          <div><strong>#1 Win</strong><span>Robo Race, Ascent&rsquo;26</span></div>
+        </div>
+
+        <p class="tldr-summary">
+          Sole builder of <strong>BillSetu</strong> (offline-first Electron + SQLite + Supabase Realtime POS with raw ESC/POS &amp; TSPL printing and offline TOTP owner approvals). Also built a zero-cost <strong>pgvector Face Finder</strong> (360+ personal photos indexed), an <strong>Account Aggregator JSON normalizer</strong>, and <strong>LangGraph multi-agent market research</strong>.
+        </p>
+
+        <div class="tldr-actions">
+          <a class="btn btn-mint" href="https://billsetu-demo.vercel.app" target="_blank" rel="noreferrer">Open BillSetu Live Demo</a>
+          <a class="btn btn-wire" href="./resume.html">Open 1-Page PDF Resume</a>
+          <button type="button" class="btn btn-wire" data-copy="sanyamsingla20@gmail.com">Copy sanyamsingla20@gmail.com</button>
+          <a class="btn btn-wire" href="https://www.linkedin.com/in/sanyam-singla-391a84290/" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a class="btn btn-wire" href="https://github.com/sanyam2509-tech" target="_blank" rel="noreferrer">GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <main id="workbench-main">
       <!-- Hero Hardware Workbench -->
-      <section class="workbench">
+      <section class="workbench" data-section="WORKBENCH">
         <div class="shell workbench-grid">
           <!-- Left: Identity + Working Terminal -->
           <div class="hero-left">
-            <h1 class="hero-title">
-              Sanyam Singla
-            </h1>
-            <p class="hero-pitch">
+            <h1 class="hero-title hero-enter">Sanyam Singla</h1>
+            <p class="hero-pitch hero-enter" style="animation-delay: 60ms">
               I engineer offline-first retail systems, multi-agent AI tools, and fintech data pipelines.
               2nd-year CS at Scaler School of Technology &amp; BITS Pilani — shipping real software for real constraints.
             </p>
 
-            <div class="hero-cta-row">
+            <div class="hero-cta-row hero-enter" style="animation-delay: 110ms">
               <a
                 class="btn btn-mint"
                 href="https://billsetu-demo.vercel.app"
@@ -139,13 +193,13 @@
             </div>
 
             <!-- Live Interactive Shell -->
-            <div class="terminal" aria-label="Interactive developer terminal">
+            <div class="terminal hero-enter" style="animation-delay: 160ms" aria-label="Interactive developer terminal">
               <div class="terminal-bar">
                 <div class="terminal-dots" aria-hidden="true">
                   <span></span><span></span><span></span>
                 </div>
                 <span class="terminal-title">sanyam@billsetu-bench: ~</span>
-                <span class="terminal-state">READY</span>
+                <span class="terminal-state" id="term-net-badge">NET: ONLINE</span>
               </div>
 
               <div class="terminal-out" id="terminal-out" role="log" aria-live="polite"></div>
@@ -157,28 +211,29 @@
                   type="text"
                   spellcheck="false"
                   autocapitalize="off"
-                  placeholder="type 'help', 'scan', 'cat billsetu'..."
+                  placeholder="try 'wifi cut', 'scan', 'tspl', 'cat billsetu'..."
                 />
               </form>
 
               <div class="quick-cmds" aria-label="Quick terminal commands">
                 <button type="button" data-cmd="help">help</button>
-                <button type="button" data-cmd="cat billsetu">cat billsetu</button>
+                <button type="button" data-cmd="wifi cut">wifi cut</button>
                 <button type="button" data-cmd="scan">scan</button>
-                <button type="button" data-cmd="ls">ls</button>
+                <button type="button" data-cmd="tspl">tspl</button>
+                <button type="button" data-cmd="cat billsetu">cat billsetu</button>
                 <button type="button" data-cmd="whoami">whoami</button>
                 <button type="button" data-cmd="clear">clear</button>
               </div>
             </div>
           </div>
 
-          <!-- Right: Physical Thermal Receipt Printer -->
-          <aside class="printer-rig" aria-label="Interactive thermal candidate receipt printer">
+          <!-- Right: Physically Tactile Thermal Receipt Printer -->
+          <aside class="printer-rig hero-enter" style="animation-delay: 140ms" aria-label="Interactive thermal candidate receipt printer">
             <div class="printer-head">
               <div class="printer-head-top">
                 <div class="printer-model">
-                  <span class="led-amber" id="printer-led" aria-hidden="true"></span>
-                  <span>THERMAL UNIT SS-2029</span>
+                  <span class="led-indicator" id="printer-led" aria-hidden="true"></span>
+                  <span>SS-2029</span>
                 </div>
                 <div class="printer-modes" role="tablist" aria-label="Receipt mode">
                   <button
@@ -188,7 +243,7 @@
                     role="tab"
                     aria-selected="true"
                   >
-                    Spec Tape
+                    Spec
                   </button>
                   <button
                     type="button"
@@ -197,11 +252,21 @@
                     role="tab"
                     aria-selected="false"
                   >
-                    POS Bill
+                    Bill
+                  </button>
+                  <button
+                    type="button"
+                    class="mode-btn"
+                    data-receipt-mode="tspl"
+                    role="tab"
+                    aria-selected="false"
+                  >
+                    TSPL
                   </button>
                 </div>
               </div>
 
+              <div class="printer-bevel-line" aria-hidden="true"></div>
               <div class="printer-slot" aria-hidden="true"></div>
             </div>
 
@@ -222,10 +287,10 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6z" />
                 </svg>
-                Print Fresh Tape
+                Tear &amp; Reprint
               </button>
               <a class="printer-demo-link" href="https://billsetu-demo.vercel.app/#/pos" target="_blank" rel="noreferrer">
-                Open real POS &rarr;
+                Real POS &rarr;
               </a>
             </div>
           </aside>
@@ -233,13 +298,13 @@
       </section>
 
       <!-- Interactive Systems Blueprint Inspector -->
-      <section class="section" id="work">
+      <section class="section" id="work" data-section="BLUEPRINTS">
         <div class="shell">
           <div class="section-header">
             <div>
               <h2>System Blueprints</h2>
               <p>
-                Every shipped build listed upfront — select a module or press keys <kbd>1</kbd>&ndash;<kbd>9</kbd> to inspect the problem, constraints, and architecture.
+                Select any build (<kbd>1</kbd>&ndash;<kbd>9</kbd>) to inspect live dataflow, break BillSetu&rsquo;s Wi-Fi connection, or view real code artifacts.
               </p>
             </div>
             <div class="kbd-hint" aria-hidden="true">
@@ -255,7 +320,7 @@
       </section>
 
       <!-- System Log: Leadership, TA & Wins -->
-      <section class="section" id="log">
+      <section class="section" id="log" data-section="LOG">
         <div class="shell">
           <div class="section-header">
             <div>
@@ -315,7 +380,7 @@
       </section>
 
       <!-- Education & Core Specs -->
-      <section class="section" id="about">
+      <section class="section" id="about" data-section="SPECS">
         <div class="shell specs-grid">
           <div class="specs-col">
             <h2>Education</h2>
@@ -362,7 +427,7 @@
       </section>
 
       <!-- Contact -->
-      <section class="section contact-section" id="contact">
+      <section class="section contact-section" id="contact" data-section="CONTACT">
         <div class="shell contact-box">
           <div>
             <h2>Need an intern who ships instead of just slides?</h2>
@@ -386,7 +451,7 @@
 
     <footer class="footer">
       <div class="shell footer-inner">
-        <span class="mono">sanyam.sys · India · 2026–2027</span>
+        <span class="mono">sanyam.sys v3.0 · India · 2026–2027</span>
         <span>BillSetu production source &amp; Windows releases stay private — interactive demo linked above.</span>
       </div>
     </footer>
@@ -402,7 +467,7 @@
           <input
             type="text"
             id="palette-input"
-            placeholder="Jump to project, print receipt, copy email..."
+            placeholder="Jump to project, pull Wi-Fi plug, tear receipt, TL;DR..."
             autocomplete="off"
           />
           <kbd>ESC</kbd>
