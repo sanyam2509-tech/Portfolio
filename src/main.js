@@ -11,10 +11,10 @@ const PROJECTS = [
     title: 'BillSetu POS',
     type: 'Offline-First Desktop + Cloud',
     year: '2026',
-    status: 'v1.5.6 · Production',
+    status: 'v1.5.6 · Live (1 Store, 5 Floors)',
     subtitle: 'Sole Builder · Private Production Repo',
     constraint:
-      'Flaky store Wi-Fi cannot freeze checkout, browser print dialogs are too slow for counter queues, and multi-floor shoppers need one unified payment at exit.',
+      'A 5-floor retail store cannot let flaky Wi-Fi freeze checkout, browser print dialogs are too slow for counter queues, and shoppers need one unified payment at exit.',
     solution:
       'Local SQLite persistence with a retryable idempotent outbox into Supabase Realtime, zero-dialog raw ESC/POS & 2-up TSPL printing, Code-39 M<10digits> floor slips, and offline 6-digit TOTP owner approvals.',
     tags: ['Electron 35', 'React 19', 'TypeScript', 'SQLite', 'Supabase Realtime', 'ESC/POS', 'TSPL'],
@@ -34,15 +34,15 @@ const PROJECTS = [
   {
     id: 'photofinder',
     key: '2',
-    title: 'College Media Photo Finder',
+    title: 'Photo Finder (Face AI)',
     type: 'Face AI & pgvector',
     year: '2026',
-    status: 'Live Demo',
-    subtitle: 'Face Embeddings · ₹0 Operating Cost',
+    status: '360+ Photos · ₹0 Cost',
+    subtitle: 'Personal Google Drive Face Embeddings',
     constraint:
-      'Thousands of college event photos buried across Google Drive folders with zero budget for paid managed vector databases or GPU hosting.',
+      'Finding specific people across hundreds of Google Drive photos without paying for managed vector databases or GPU hosting.',
     solution:
-      'Indexed Google Drive galleries into facial-recognition embeddings stored inside Supabase pgvector free tier for fast selfie-to-photo similarity retrieval.',
+      'Indexed 360+ personal photos into facial-recognition embeddings stored inside Supabase pgvector free tier for fast selfie-to-photo similarity search.',
     tags: ['Python', 'Face Embeddings', 'Google Drive API', 'Supabase', 'pgvector'],
     links: [
       { label: 'Live Demo', href: 'https://sanyam2509-tech.github.io/Face_Recongnition/', primary: true },
@@ -446,10 +446,10 @@ function renderReceiptContent(mode) {
     <div class="rcpt-row"><span>INSTITUTION</span><strong>SCALER + BITS '29</strong></div>
     <div class="rcpt-row"><span>YEAR</span><strong>2ND YEAR · B.SC CS</strong></div>
     <div class="rcpt-sep"></div>
-    <div class="rcpt-row"><span>FLAGSHIP</span><strong>BILLSETU v1.5.6</strong></div>
+    <div class="rcpt-row"><span>FLAGSHIP</span><strong>BILLSETU (5 FLOORS)</strong></div>
     <div class="rcpt-row"><span>STACK</span><strong>TS · PY · SQL · AI</strong></div>
-    <div class="rcpt-row"><span>LEADERSHIP</span><strong>VP, ARC CLUB</strong></div>
-    <div class="rcpt-row"><span>TEACHING</span><strong>TEACHING ASSISTANT</strong></div>
+    <div class="rcpt-row"><span>ARC VP</span><strong>300–350 STUDENTS</strong></div>
+    <div class="rcpt-row"><span>TA ROLE</span><strong>38 STUDENTS MENTORED</strong></div>
     <div class="rcpt-row"><span>AWARD</span><strong>ROBO RACE #1 ('26)</strong></div>
     <div class="rcpt-sep"></div>
     <div class="rcpt-row"><span>AVAILABILITY</span><strong>2027 INTERN / FREELANCE</strong></div>
@@ -657,7 +657,7 @@ function runCommand(raw) {
   }
   if (cmd === 'whoami') {
     termPrint('Sanyam Singla — 2nd-Year CS @ Scaler School of Tech & BITS Pilani (2029)');
-    termPrint('Roles: Vice President (ARC Club) · Teaching Assistant (TA)');
+    termPrint('Roles: Vice President, ARC (300–350 aspirants) · TA (38 students mentored)');
     termPrint('Award: 1st Place, Robo Race — Ascent\'26', 'term-amber');
     termPrint('Status: Open for 2027 paid internships & freelance builds.');
     return;
@@ -711,7 +711,7 @@ function runCommand(raw) {
 }
 
 termPrint('Booted sanyam.sys v2.0 — type "help" or click any chip below.', 'term-muted');
-termPrint('Flagship loaded: BillSetu v1.5.6 (offline-first multi-floor POS).');
+termPrint('Flagship loaded: BillSetu v1.5.6 (live across 5 floors in 1 store).');
 termPrint('Tip: press ⌘K / Ctrl+K anywhere to jump fast.', 'term-amber');
 
 termForm?.addEventListener('submit', (e) => {
