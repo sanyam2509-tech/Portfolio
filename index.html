@@ -6,45 +6,77 @@
     <meta name="clave-site-verification" content="cf9sxerz5p3tz74q44d4" />
     <meta
       name="description"
-      content="Sanyam Singla — 2nd-year CS student at Scaler School of Technology & BITS Pilani. Creator of BillSetu (offline-first multi-floor POS), AI workflows, and fintech data infrastructure."
+      content="Sanyam Singla — Interactive Engineering Workbench. Creator of BillSetu (offline-first multi-floor POS), AI workflows, and fintech data infrastructure. Scaler + BITS Pilani '29."
     />
-    <title>Sanyam Singla — Software &amp; AI Engineer</title>
+    <title>Sanyam Singla — Systems &amp; AI Engineer</title>
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='32' font-family='system-ui,sans-serif' font-weight='700' fill='%23ffffff'%3ES%3C/text%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080a0c' stroke='%232dd4bf' stroke-width='4'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='30' font-family='monospace' font-weight='700' fill='%232dd4bf'%3ES%3C/text%3E%3C/svg%3E"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./src/styles.css" />
   </head>
   <body>
-    <header class="site-header" id="top">
-      <div class="container header-inner">
-        <a class="brand" href="#top" aria-label="Sanyam Singla home">
-          <span class="brand-mark" aria-hidden="true">S</span>
-          <span class="brand-name">Sanyam Singla</span>
+    <!-- Live 60fps pointer-reactive drafting grid -->
+    <canvas id="bg-grid" class="bg-grid" aria-hidden="true"></canvas>
+
+    <header class="topbar" id="top">
+      <div class="shell topbar-inner">
+        <a class="brand" href="#top" aria-label="Sanyam Singla workbench home">
+          <span class="status-led" aria-hidden="true"></span>
+          <span class="brand-id">sanyam.sys</span>
+          <span class="brand-ver">v2.0</span>
         </a>
 
-        <nav class="nav" id="site-nav" aria-label="Primary navigation">
-          <a href="#work">Work</a>
-          <a href="#leadership">Leadership</a>
-          <a href="#about">About</a>
+        <nav class="topnav" id="topnav" aria-label="Workbench navigation">
+          <a href="#work">Blueprints</a>
+          <a href="#log">System Log</a>
+          <a href="#about">Specs</a>
           <a href="./resume.html">Resume</a>
         </nav>
 
-        <div class="header-actions">
-          <a class="btn btn-primary btn-sm" href="#contact">Email Me</a>
+        <div class="topbar-actions">
           <button
-            class="menu-toggle"
-            id="menu-toggle"
             type="button"
-            aria-label="Toggle navigation"
+            class="cmd-trigger"
+            id="cmd-trigger"
+            aria-label="Open command palette"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+            <span class="cmd-label">Commands</span>
+            <kbd>⌘K</kbd>
+          </button>
+
+          <button
+            type="button"
+            class="sfx-toggle"
+            id="sfx-toggle"
+            aria-pressed="false"
+            aria-label="Toggle subtle printer sound effects"
+            title="Toggle subtle printer sound effects"
+          >
+            <svg viewBox="0 0 24 24" id="sfx-icon" aria-hidden="true">
+              <path d="M11 5 6 9H3v6h3l5 4V5Z" />
+              <path d="M17 9l-4 6M13 9l4 6" />
+            </svg>
+            <span id="sfx-label">Muted</span>
+          </button>
+
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            id="mobile-menu-btn"
+            aria-label="Toggle navigation menu"
             aria-expanded="false"
-            aria-controls="site-nav"
+            aria-controls="topnav"
           >
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M4 7h16M4 12h16M4 17h16" />
@@ -55,35 +87,41 @@
     </header>
 
     <main>
-      <!-- Hero -->
-      <section class="hero">
-        <div class="container hero-grid">
-          <div class="hero-main reveal">
-            <h1>
-              I build full-stack &amp; AI software people actually run in production.
+      <!-- Hero Hardware Workbench -->
+      <section class="workbench">
+        <div class="shell workbench-grid">
+          <!-- Left: Identity + Working Terminal -->
+          <div class="hero-left">
+            <h1 class="hero-title">
+              Sanyam Singla
             </h1>
-            <p class="hero-lead">
-              2nd-year CS student at Scaler School of Technology &amp; BITS Pilani (Class of 2029).
-              I ship offline-first desktop systems, multi-agent AI tools, and fintech data infrastructure — currently open to 2027 paid internships.
+            <p class="hero-pitch">
+              I engineer offline-first retail systems, multi-agent AI tools, and fintech data pipelines.
+              2nd-year CS at Scaler School of Technology &amp; BITS Pilani — shipping real software for real constraints.
             </p>
 
-            <div class="hero-ctas">
+            <div class="hero-cta-row">
               <a
-                class="btn btn-primary"
+                class="btn btn-mint"
                 href="https://billsetu-demo.vercel.app"
                 target="_blank"
                 rel="noreferrer"
               >
-                Try BillSetu Live Demo
+                Launch BillSetu Demo
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M5 12h14M13 6l6 6-6 6" />
                 </svg>
               </a>
-              <a class="btn btn-secondary" href="./resume.html">
-                Resume (PDF)
-              </a>
+              <a class="btn btn-wire" href="./resume.html">Resume (PDF)</a>
+              <button
+                type="button"
+                class="btn btn-wire"
+                data-copy="sanyamsingla20@gmail.com"
+              >
+                Copy Email
+              </button>
               <a
-                class="btn btn-ghost"
+                class="btn btn-wire"
                 href="https://github.com/sanyam2509-tech"
                 target="_blank"
                 rel="noreferrer"
@@ -91,7 +129,7 @@
                 GitHub
               </a>
               <a
-                class="btn btn-ghost"
+                class="btn btn-wire"
                 href="https://www.linkedin.com/in/sanyam-singla-391a84290/"
                 target="_blank"
                 rel="noreferrer"
@@ -99,231 +137,224 @@
                 LinkedIn
               </a>
             </div>
+
+            <!-- Live Interactive Shell -->
+            <div class="terminal" aria-label="Interactive developer terminal">
+              <div class="terminal-bar">
+                <div class="terminal-dots" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+                <span class="terminal-title">sanyam@billsetu-bench: ~</span>
+                <span class="terminal-state">READY</span>
+              </div>
+
+              <div class="terminal-out" id="terminal-out" role="log" aria-live="polite"></div>
+
+              <form class="terminal-input-row" id="terminal-form" autocomplete="off">
+                <label for="terminal-input" class="prompt">sanyam@pos:~$</label>
+                <input
+                  id="terminal-input"
+                  type="text"
+                  spellcheck="false"
+                  autocapitalize="off"
+                  placeholder="type 'help', 'scan', 'cat billsetu'..."
+                />
+              </form>
+
+              <div class="quick-cmds" aria-label="Quick terminal commands">
+                <button type="button" data-cmd="help">help</button>
+                <button type="button" data-cmd="cat billsetu">cat billsetu</button>
+                <button type="button" data-cmd="scan">scan</button>
+                <button type="button" data-cmd="ls">ls</button>
+                <button type="button" data-cmd="whoami">whoami</button>
+                <button type="button" data-cmd="clear">clear</button>
+              </div>
+            </div>
           </div>
 
-          <aside class="hero-facts reveal" style="animation-delay: 80ms" aria-label="Quick profile facts">
-            <dl class="fact-list">
-              <div class="fact-row">
-                <dt>Flagship</dt>
-                <dd>BillSetu v1.5.6 · Retail POS</dd>
-              </div>
-              <div class="fact-row">
-                <dt>Education</dt>
-                <dd>Scaler School of Tech · BITS Pilani ('29)</dd>
-              </div>
-              <div class="fact-row">
-                <dt>Teaching</dt>
-                <dd>Teaching Assistant (TA)</dd>
-              </div>
-              <div class="fact-row">
-                <dt>Leadership</dt>
-                <dd>Vice President, ARC Club</dd>
-              </div>
-              <div class="fact-row">
-                <dt>Win</dt>
-                <dd>Robo Race Winner, Ascent'26</dd>
-              </div>
-              <div class="fact-row">
-                <dt>Contact</dt>
-                <dd>
-                  <button type="button" class="inline-copy" data-copy="sanyamsingla20@gmail.com">
-                    sanyamsingla20@gmail.com
+          <!-- Right: Physical Thermal Receipt Printer -->
+          <aside class="printer-rig" aria-label="Interactive thermal candidate receipt printer">
+            <div class="printer-head">
+              <div class="printer-head-top">
+                <div class="printer-model">
+                  <span class="led-amber" id="printer-led" aria-hidden="true"></span>
+                  <span>THERMAL UNIT SS-2029</span>
+                </div>
+                <div class="printer-modes" role="tablist" aria-label="Receipt mode">
+                  <button
+                    type="button"
+                    class="mode-btn active"
+                    data-receipt-mode="candidate"
+                    role="tab"
+                    aria-selected="true"
+                  >
+                    Spec Tape
                   </button>
-                </dd>
+                  <button
+                    type="button"
+                    class="mode-btn"
+                    data-receipt-mode="pos"
+                    role="tab"
+                    aria-selected="false"
+                  >
+                    POS Bill
+                  </button>
+                </div>
               </div>
-            </dl>
+
+              <div class="printer-slot" aria-hidden="true"></div>
+            </div>
+
+            <div class="receipt-bay">
+              <div class="receipt-paper" id="receipt-paper">
+                <div class="receipt-inner" id="receipt-inner"></div>
+                <svg class="receipt-tear" viewBox="0 0 320 12" preserveAspectRatio="none" aria-hidden="true">
+                  <path
+                    d="M0,0 L320,0 L320,4 L312,11 L304,4 L296,11 L288,4 L280,11 L272,4 L264,11 L256,4 L248,11 L240,4 L232,11 L224,4 L216,11 L208,4 L200,11 L192,4 L184,11 L176,4 L168,11 L160,4 L152,11 L144,4 L136,11 L128,4 L120,11 L112,4 L104,11 L96,4 L88,11 L80,4 L72,11 L64,4 L56,11 L48,4 L40,11 L32,4 L24,11 L16,4 L8,11 L0,4 Z"
+                    fill="#f6f4ed"
+                  />
+                </svg>
+              </div>
+            </div>
+
+            <div class="printer-controls">
+              <button type="button" class="btn btn-mint btn-feed" id="reprint-btn">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6z" />
+                </svg>
+                Print Fresh Tape
+              </button>
+              <a class="printer-demo-link" href="https://billsetu-demo.vercel.app/#/pos" target="_blank" rel="noreferrer">
+                Open real POS &rarr;
+              </a>
+            </div>
           </aside>
         </div>
       </section>
 
-      <!-- Flagship Case Study -->
-      <section class="section section-surface" id="work">
-        <div class="container">
-          <div class="section-head">
-            <h2>Selected Work</h2>
-            <p>
-              Production software, AI tools, and data pipelines — ordered by engineering depth rather than count.
-            </p>
+      <!-- Interactive Systems Blueprint Inspector -->
+      <section class="section" id="work">
+        <div class="shell">
+          <div class="section-header">
+            <div>
+              <h2>System Blueprints</h2>
+              <p>
+                Every shipped build listed upfront — select a module or press keys <kbd>1</kbd>&ndash;<kbd>9</kbd> to inspect the problem, constraints, and architecture.
+              </p>
+            </div>
+            <div class="kbd-hint" aria-hidden="true">
+              <kbd>↑</kbd> <kbd>↓</kbd> Navigate
+            </div>
           </div>
 
-          <article class="flagship">
-            <a
-              class="flagship-media"
-              href="https://billsetu-demo.vercel.app"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Open BillSetu interactive case study and demo"
-            >
-              <img
-                src="./assets/billsetu-poster.jpg"
-                alt="BillSetu offline-first multi-floor POS and Owner Dashboard preview"
-                loading="eager"
-              />
-            </a>
+          <div class="inspector">
+            <div class="inspector-rail" id="inspector-rail" role="tablist" aria-label="Projects list"></div>
+            <div class="inspector-stage" id="inspector-stage" role="tabpanel" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
 
-            <div class="flagship-body">
-              <div class="meta-line">
-                <span class="mono">2026</span>
-                <span aria-hidden="true">·</span>
-                <span>Sole Builder</span>
-                <span aria-hidden="true">·</span>
-                <span>Private Production Repo</span>
-              </div>
-              <h3>BillSetu — Offline-First Multi-Floor POS</h3>
+      <!-- System Log: Leadership, TA & Wins -->
+      <section class="section" id="log">
+        <div class="shell">
+          <div class="section-header">
+            <div>
+              <h2>Operational Log</h2>
               <p>
-                Desktop billing system and cloud Owner Dashboard built for multi-floor retail stores. Commits invoices locally to SQLite so billing never stops when Wi-Fi drops, prints raw ESC/POS receipts and TSPL barcode labels without slow browser dialogs, and merges floor slips at one Main Counter via Code-39 barcodes.
+                Campus leadership, teaching, and hardware competition results alongside software shipping.
               </p>
+            </div>
+          </div>
 
-              <ul class="detail-points">
-                <li>Local SQLite + retryable idempotent outbox synced into Supabase&nbsp;Realtime</li>
-                <li>Reason-stamped owner approvals with offline 6-digit TOTP fallback</li>
-                <li>Vercel Owner Dashboard for live pulse, price-edit reviews &amp; laptop health</li>
-              </ul>
-
-              <div class="tag-list">
-                <span>Electron</span>
-                <span>React 19</span>
-                <span>TypeScript</span>
-                <span>SQLite</span>
-                <span>Supabase</span>
-                <span>ESC/POS &amp; TSPL</span>
+          <div class="log-table">
+            <div class="log-row">
+              <div class="log-key">
+                <span class="log-tag tag-mint">LEAD</span>
+                <span class="log-date">SCALER</span>
               </div>
-
-              <div class="card-links">
-                <a
-                  class="btn btn-primary btn-sm"
-                  href="https://billsetu-demo.vercel.app"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Interactive Case Study
-                </a>
-                <a
-                  class="btn btn-secondary btn-sm"
-                  href="https://billsetu-demo.vercel.app/#/pos"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Floor POS Demo
-                </a>
-                <a
-                  class="btn btn-ghost btn-sm"
-                  href="https://billsetu-demo.vercel.app/#/owner"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Owner View
-                </a>
+              <div class="log-main">
+                <h3>Vice President — Aspirants Relations Club (ARC)</h3>
+                <p>Co-led prospective-student outreach, live Q&amp;A sessions, and student-led admissions guidance across incoming cohorts.</p>
               </div>
             </div>
-          </article>
 
-          <!-- Engineering Projects Grid (visible, zero hidden dots) -->
-          <div class="project-grid" id="project-grid"></div>
-
-          <!-- Compact Other Builds List -->
-          <div class="other-builds">
-            <h3>More Shipped Work</h3>
-            <ul class="other-list" id="other-list"></ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- Leadership, Teaching & Wins -->
-      <section class="section" id="leadership">
-        <div class="container">
-          <div class="section-head">
-            <h2>Leadership, Teaching &amp; Wins</h2>
-            <p>
-              Building outside the IDE — mentoring students, running campus operations, and competing in hardware.
-            </p>
-          </div>
-
-          <div class="entry-list">
-            <article class="entry-row">
-              <div class="entry-meta">
-                <h3>Vice President — Aspirants Relations Club (ARC)</h3>
-                <span class="mono">Scaler School of Technology</span>
+            <div class="log-row">
+              <div class="log-key">
+                <span class="log-tag tag-mint">TEACH</span>
+                <span class="log-date">2026</span>
               </div>
-              <p>
-                Co-led outreach, prospective-student interactions, and club execution — translating technical program details into clear guidance for incoming cohorts.
-              </p>
-            </article>
-
-            <article class="entry-row">
-              <div class="entry-meta">
+              <div class="log-main">
                 <h3>Teaching Assistant (TA)</h3>
-                <span class="mono">Peer Mentorship &amp; Labs</span>
+                <p>Guided peers through debugging, fundamentals, and code reviews. Built the PSP Mentorship Dashboard to surface at-risk learners and subject KPIs.</p>
               </div>
-              <p>
-                Guided students through debugging, fundamentals, and coursework reviews. Built the PSP Mentorship Dashboard to track mentee progress, subject KPIs, and at-risk learner signals.
-              </p>
-            </article>
+            </div>
 
-            <article class="entry-row">
-              <div class="entry-meta">
-                <h3>Winner — Robo Race, Ascent'26</h3>
-                <span class="mono">1st Place · Robotics</span>
+            <div class="log-row">
+              <div class="log-key">
+                <span class="log-tag tag-amber">WIN</span>
+                <span class="log-date">ASCENT'26</span>
               </div>
-              <p>
-                Won 1st place in the Ascent'26 Robo Race competition, combining hands-on hardware tuning, control responsiveness, and rapid iteration under race constraints.
-              </p>
-            </article>
+              <div class="log-main">
+                <h3>1st Place — Robo Race Winner</h3>
+                <p>Built, tuned, and raced competitive robotics hardware to take 1st place at Ascent'26 under live track constraints.</p>
+              </div>
+            </div>
 
-            <article class="entry-row">
-              <div class="entry-meta">
-                <h3>Campus Media, Speaking &amp; Strategy</h3>
-                <span class="mono">Academics Club · Media &amp; Orator Club</span>
+            <div class="log-row">
+              <div class="log-key">
+                <span class="log-tag">COMM</span>
+                <span class="log-date">CAMPUS</span>
               </div>
-              <p>
-                Former Social Media Manager for the Academics Club and active member of the Media &amp; Orator Club — sharpening technical storytelling, public speaking, and distribution.
-              </p>
-            </article>
+              <div class="log-main">
+                <h3>Academics Club (SMM) &amp; Media &amp; Orator Club</h3>
+                <p>Former Social Media Manager for the Academics Club and active member of the Media &amp; Orator Club — sharpening technical communication and public speaking.</p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- Education & Skills -->
-      <section class="section section-surface" id="about">
-        <div class="container two-col">
-          <div>
+      <!-- Education & Core Specs -->
+      <section class="section" id="about">
+        <div class="shell specs-grid">
+          <div class="specs-col">
             <h2>Education</h2>
-            <div class="edu-list">
-              <div class="edu-item">
-                <div class="edu-top">
+            <div class="spec-items">
+              <div class="spec-item">
+                <div class="spec-top">
                   <h3>Scaler School of Technology</h3>
-                  <span class="mono">2025 – 2029</span>
+                  <span class="mono">2025–2029</span>
                 </div>
                 <p>Undergraduate Program in Computer Science &amp; Engineering</p>
               </div>
-              <div class="edu-item">
-                <div class="edu-top">
+              <div class="spec-item">
+                <div class="spec-top">
                   <h3>BITS Pilani</h3>
-                  <span class="mono">2025 – 2029</span>
+                  <span class="mono">2025–2029</span>
                 </div>
                 <p>B.Sc. in Computer Science (Dual-track degree)</p>
               </div>
             </div>
           </div>
 
-          <div>
-            <h2>Technical Stack</h2>
-            <div class="stack-groups">
-              <div class="stack-row">
-                <span class="stack-label">Languages &amp; UI</span>
-                <p>TypeScript, JavaScript, Python, React 19, Next.js 16, Tailwind CSS</p>
+          <div class="specs-col">
+            <h2>Runtime Stack</h2>
+            <div class="spec-items">
+              <div class="spec-kv">
+                <span>Languages</span>
+                <p>TypeScript, JavaScript, Python, SQL</p>
               </div>
-              <div class="stack-row">
-                <span class="stack-label">Backend &amp; Data</span>
+              <div class="spec-kv">
+                <span>Frontend</span>
+                <p>React 19, Next.js 16, Tailwind CSS, Canvas 2D</p>
+              </div>
+              <div class="spec-kv">
+                <span>Backend / Data</span>
                 <p>Node.js, Express, FastAPI, SQLite, PostgreSQL, Supabase, pgvector, Firebase</p>
               </div>
-              <div class="stack-row">
-                <span class="stack-label">Desktop &amp; Hardware</span>
-                <p>Electron, offline-first sync outboxes, ESC/POS, TSPL, Code-39 / Code-128 barcodes</p>
-              </div>
-              <div class="stack-row">
-                <span class="stack-label">Applied AI</span>
-                <p>Gemini API, LangGraph multi-agent workflows, face recognition embeddings</p>
+              <div class="spec-kv">
+                <span>Systems / AI</span>
+                <p>Electron, offline outboxes, ESC/POS, TSPL, Code-39/128, Gemini API, LangGraph</p>
               </div>
             </div>
           </div>
@@ -331,53 +362,54 @@
       </section>
 
       <!-- Contact -->
-      <section class="contact-band" id="contact">
-        <div class="container contact-grid">
+      <section class="section contact-section" id="contact">
+        <div class="shell contact-box">
           <div>
-            <h2>Looking for a 2027 engineering intern who ships?</h2>
+            <h2>Need an intern who ships instead of just slides?</h2>
             <p>
-              I learn fast, take ownership end-to-end, and love messy real-world engineering problems. Reach out for paid internships, contract builds, or a walkthrough of BillSetu.
+              Open to paid 2027 software engineering internships, freelance builds, and live walkthroughs of BillSetu. Reply fastest over email or LinkedIn.
             </p>
           </div>
-          <div class="contact-actions">
-            <button
-              type="button"
-              class="btn btn-primary"
-              id="copy-email-btn"
-              data-copy="sanyamsingla20@gmail.com"
-            >
+          <div class="contact-buttons">
+            <button type="button" class="btn btn-mint" data-copy="sanyamsingla20@gmail.com">
               Copy sanyamsingla20@gmail.com
             </button>
-            <div class="contact-sub">
-              <a class="btn btn-dark-ghost" href="./resume.html">Open Resume (PDF)</a>
-              <a
-                class="btn btn-dark-ghost"
-                href="https://www.linkedin.com/in/sanyam-singla-391a84290/"
-                target="_blank"
-                rel="noreferrer"
-              >
-                LinkedIn
-              </a>
-              <a
-                class="btn btn-dark-ghost"
-                href="https://github.com/sanyam2509-tech"
-                target="_blank"
-                rel="noreferrer"
-              >
-                GitHub
-              </a>
+            <div class="contact-row">
+              <a class="btn btn-wire" href="./resume.html">Open Resume (PDF)</a>
+              <a class="btn btn-wire" href="https://www.linkedin.com/in/sanyam-singla-391a84290/" target="_blank" rel="noreferrer">LinkedIn</a>
+              <a class="btn btn-wire" href="https://github.com/sanyam2509-tech" target="_blank" rel="noreferrer">GitHub</a>
             </div>
           </div>
         </div>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <span>Sanyam Singla · India</span>
-        <span>Built clean for fast reading — BillSetu source &amp; releases remain private.</span>
+    <footer class="footer">
+      <div class="shell footer-inner">
+        <span class="mono">sanyam.sys · India · 2026–2027</span>
+        <span>BillSetu production source &amp; Windows releases stay private — interactive demo linked above.</span>
       </div>
     </footer>
+
+    <!-- Command Palette Modal (⌘K) -->
+    <div class="palette-backdrop" id="palette-backdrop" hidden>
+      <div class="palette" role="dialog" aria-modal="true" aria-label="Command palette">
+        <div class="palette-head">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+          <input
+            type="text"
+            id="palette-input"
+            placeholder="Jump to project, print receipt, copy email..."
+            autocomplete="off"
+          />
+          <kbd>ESC</kbd>
+        </div>
+        <div class="palette-list" id="palette-list"></div>
+      </div>
+    </div>
 
     <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
